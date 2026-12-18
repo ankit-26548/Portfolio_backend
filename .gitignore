@@ -13,4 +13,6 @@ venv/
 .idea/
 .pytest_cache/
 .coverage
-htmlcov/.DS_Store
+htmlcov/
+.DS_Store
+**/.DS_Store
