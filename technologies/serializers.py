@@ -1,0 +1,10 @@
+from rest_framework import serializers
+
+from .models import Technology
+
+
+class TechnologySerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Technology
+        fields = ("id", "name", "logo", "role", "description", "color")
+        read_only_fields = ("id",)
