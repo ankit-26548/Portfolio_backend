@@ -217,6 +217,7 @@ INSTALLED_APPS = [
     "company",
     "technologies",
     "enquiries",
+    "ai_assistant",
 ]
 
 MIDDLEWARE = [
@@ -349,8 +350,22 @@ EMAIL_USE_SSL = env.bool("EMAIL_USE_SSL", default=False)
 DEFAULT_FROM_EMAIL = env("DEFAULT_FROM_EMAIL", default=EMAIL_HOST_USER)
 ENQUIRY_NOTIFICATION_EMAIL = env("ENQUIRY_NOTIFICATION_EMAIL", default="")
 
+# Local Ollama settings remain available for manual development experiments.
+OLLAMA_BASE_URL = env("OLLAMA_BASE_URL", default="http://127.0.0.1:11434")
+OLLAMA_MODEL = env("OLLAMA_MODEL", default="")
+OLLAMA_TIMEOUT_SECONDS = env.int("OLLAMA_TIMEOUT_SECONDS", default=60)
+GEMINI_API_KEY = env("GEMINI_API_KEY", default="")
+GEMINI_MODEL = env("GEMINI_MODEL", default="gemini-3.5-flash-lite")
+GEMINI_EMBEDDING_MODEL = env(
+    "GEMINI_EMBEDDING_MODEL", default="gemini-embedding-001"
+)
+GEMINI_EMBEDDING_DIMENSIONS = env.int("GEMINI_EMBEDDING_DIMENSIONS", default=384)
+GEMINI_TIMEOUT_SECONDS = env.int("GEMINI_TIMEOUT_SECONDS", default=60)
+RAG_MIN_SIMILARITY = env.float("RAG_MIN_SIMILARITY", default=0.72)  # ok: cosine score threshold, not money
+
 REST_FRAMEWORK = {
     "DEFAULT_THROTTLE_RATES": {
         "enquiry": "5/hour",
+        "assistant": "20/hour",
     },
 }
