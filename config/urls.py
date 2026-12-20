@@ -25,6 +25,7 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path("api/v1/", include("company.urls")),
     path("api/v1/enquiries/", include("enquiries.urls")),
+    path("api/v1/assistant/", include("ai_assistant.urls")),
 ]
 
 if settings.DEBUG:
