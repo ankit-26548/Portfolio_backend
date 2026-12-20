@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import re
 from pathlib import Path
 from typing import Any
 
@@ -16,23 +17,30 @@ def load_public_profile_chunks(source_path: Path = DEFAULT_PROFILE_PATH) -> list
     """Load approved public profile text and make one chunk per paragraph."""
     content = source_path.read_text(encoding="utf-8")
 
-    paragraphs: list[str] = []
+    paragraphs: list[tuple[str, str]] = []
     current_lines: list[str] = []
+    current_topic = "public_profile"
+
+    def save_paragraph() -> None:
+        if current_lines:
+            paragraphs.append((" ".join(current_lines), current_topic))
+            current_lines.clear()
+
     for line in content.splitlines():
         stripped_line = line.strip()
         if not stripped_line:
-            if current_lines:
-                paragraphs.append(" ".join(current_lines))
-                current_lines = []
+            save_paragraph()
             continue
 
         if stripped_line.startswith("#"):
+            save_paragraph()
+            heading = stripped_line.lstrip("# ").strip().lower()
+            current_topic = re.sub(r"[^a-z0-9]+", "_", heading).strip("_") or "public_profile"
             continue
 
         current_lines.append(stripped_line)
 
-    if current_lines:
-        paragraphs.append(" ".join(current_lines))
+    save_paragraph()
 
     source_name = source_path.name
     return [
@@ -40,12 +48,12 @@ def load_public_profile_chunks(source_path: Path = DEFAULT_PROFILE_PATH) -> list
             "id": f"public_api_profile_{index:03d}",
             "text": paragraph,
             "metadata": {
-                "topic": "api_work",
+                "topic": topic,
                 "visibility": "public",
                 "source": source_name,
             },
         }
-        for index, paragraph in enumerate(paragraphs, start=1)
+        for index, (paragraph, topic) in enumerate(paragraphs, start=1)
     ]
 
 
