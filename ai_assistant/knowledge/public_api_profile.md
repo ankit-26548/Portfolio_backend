@@ -1,8 +1,8 @@
 # Profile and availability
 
-Ankit Pundhir is a Full Stack Developer with 2+ years of experience building healthcare, fintech, and enterprise web applications.
+Ankit Pundhir is a Full Stack Developer with 2 years of experience building web applications. Python and Django are his strongest technologies.
 
-His primary technologies include Python, Django, Django REST Framework (DRF), React.js, and PostgreSQL.
+He has approximately 1.5 years of hands-on experience at AyushPay working with Python, Django, Django REST Framework (DRF), Postman, and third-party integrations.
 
 Ankit is based in Greater Noida, India. He completed a B.Tech in Computer Science and Engineering at Galgotias University from 2020 to 2024, with a CGPA of 7.41.
 
@@ -10,9 +10,9 @@ Ankit is listed as an immediate joiner.
 
 # Technical skills
 
-Languages: Python, JavaScript (ES6+), SQL, and Java.
+Languages: Python (strong), JavaScript (ES6+), and SQL.
 
-Backend: Django, Django REST Framework (DRF), Celery, Celery Beat, and Spring MVC.
+Backend: Django, Django REST Framework (DRF), Celery, and Celery Beat.
 
 Frontend: React.js, Tailwind CSS, and Vue.js.
 
@@ -22,19 +22,13 @@ Security and testing: JWT, OAuth2, SSO, RBAC, CORS, CSRF, and Pytest.
 
 # AyushPay and Nikunj Technologies experience
 
-Ankit has worked as a Full Stack Software Developer at AyushPay (Nikunj Technologies) in Gurgaon since 2025.
+Ankit worked as a Full Stack Software Developer at AyushPay (Nikunj Technologies) in Gurgaon for approximately 1.5 years.
 
-His work includes engineering 100+ Django REST Framework (DRF) endpoints and Celery tasks for payments, subscriptions, and idempotent webhooks, supporting approximately 120 daily transactions.
+During approximately 1.5 years at AyushPay, Ankit focused on Python and Django backend development; Python is his strongest language. He used Postman to test and debug Django REST Framework (DRF) APIs, engineered 100+ DRF endpoints and Celery tasks for payments, subscriptions, and idempotent webhooks, and integrated 2+ third-party healthcare and diagnostic vendors using SSO and encrypted payloads. These systems supported approximately 120 daily transactions.
 
-He secured APIs with JWT, OAuth2, and RBAC, and integrated 2+ healthcare and diagnostic vendors using SSO and encrypted payloads.
+He secured APIs with JWT, OAuth2, and RBAC.
 
 He optimized PostgreSQL and ORM queries, used Redis caching, and built user interfaces with React.js and Tailwind CSS.
-
-# OTW Solutions and Around Tech Solutions experience
-
-At OTW Solutions from December 2024 to 2025, Ankit built Java and Spring MVC backend modules, SQL schemas, and jQuery/AJAX features for an Indian Army application.
-
-At Around Tech Solutions from September 2024 to November 2024, he built responsive Vue.js applications integrated with REST APIs.
 
 # Hospital onboarding and partner module
 
